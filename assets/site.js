@@ -105,7 +105,38 @@ function initPublications() {
   revealLinkedPaper();
   window.addEventListener('hashchange', revealLinkedPaper);
 
+  enableFigureViewer();
   enableCitations();
+}
+
+function enableFigureViewer() {
+  const viewer = get('figure-viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;
+  const stage = viewer.querySelector('.figure-stage');
+  for (const link of document.querySelectorAll('.paper-figure')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      // Keep the direct image link available for opening the original in another tab.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector('img').cloneNode();
+      get('figure-heading').textContent = link.dataset.paper + ', ' + link.querySelector('.figure-label').textContent;
+      get('figure-description').textContent = image.alt;
+      image.alt = '';
+      image.loading = 'eager';
+      stage.replaceChildren(image);
+      viewer.showModal();
+      stage.scrollLeft = 0;
+    });
+  }
+  viewer.addEventListener('click', closeOnBackdrop);
+}
+
+function closeOnBackdrop(event) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const {left, top, right, bottom} = dialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
 }
 
 // Assemble citations from the visible title and author order so edits stay in sync.
@@ -139,11 +170,7 @@ function enableCitations() {
       });
     }
   }
-  citation.addEventListener('click', event => {
-    if (event.target !== citation) return;
-    const {left, top, right, bottom} = citation.getBoundingClientRect();
-    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) citation.close();
-  });
+  citation.addEventListener('click', closeOnBackdrop);
   get('copy-bib').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);

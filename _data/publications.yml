@@ -1,4 +1,4 @@
-# Newest first. Mark equal contribution with * and include a summary and illustration for featured papers.
+# Newest first. Mark equal contribution with * and include a summary and figure for featured papers.
 
 - name: asyncspade
   title: 'AsyncSpade: Efficient Test-Time Scaling with Asynchronous Sparse Decoding'
@@ -13,7 +13,13 @@
   volume: '306'
   pages: 82315--82329
   featured: true
-  alt: Selected entries lifted out of a sparse key–value cache.
+  figure:
+    file: asyncspade-fig6.webp
+    number: '6'
+    caption: Asynchronous decoding
+    alt: The cache rank filters keys and values for the next token while the inference rank processes the current token.
+    width: 1368
+    height: 504
 
 - name: b3-pwl
   title: 'B³-PWL: GPU-Batched Branch-and-Bound for Piecewise-Linear Optimization with SOS2 Constraints'
@@ -50,7 +56,13 @@
   volume: '38'
   doi: 10.52202/085713-3780
   featured: true
-  alt: An isometric view of interconnected stacks of chiplets on a common wafer.
+  figure:
+    file: mozart-fig5.webp
+    number: '5'
+    caption: 3.5D chiplet architecture
+    alt: Stacked logic and SRAM tiles connect to switches and DRAM on a shared silicon interposer.
+    width: 1592
+    height: 520
 
 - name: occult
   title: 'Occult: Optimizing Collaborative Communications across Experts for Accelerated Parallel MoE Training and Inference'
@@ -66,7 +78,13 @@
   volume: '267'
   pages: 41235--41253
   featured: true
-  alt: Token routes converge on groups of experts placed on the same GPU.
+  figure:
+    file: occult-fig2c.webp
+    number: '2(c)'
+    caption: Collaborative pruning
+    alt: Two GPUs dispatch tokens to four experts and combine their outputs after collaborative pruning. Dashed boxes mark omitted replicas.
+    width: 1364
+    height: 456
 
 - name: dual-denoising
   title: Learning Robust 3D Representation from CLIP via Dual Denoising

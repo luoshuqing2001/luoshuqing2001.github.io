@@ -13,5 +13,6 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: '0e17d7c3' | slice: 0, 8 }}">
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+{% assign revision = site.github.build_revision | default: 'figures-1' | slice: 0, 8 %}
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ revision }}">
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ revision }}" defer></script>

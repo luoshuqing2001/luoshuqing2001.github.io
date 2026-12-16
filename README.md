@@ -1,6 +1,6 @@
 # Shuqing Luo
 
-Personal academic website built with Jekyll for GitHub Pages. The homepage, [publication archive](publications.md) and [awards page](awards.md) share a layout and content. All fonts, illustrations, and profile assets are served locally.
+Personal academic website built with Jekyll for GitHub Pages. The homepage, [publication archive](publications.md) and [awards page](awards.md) share a layout and content. All fonts, figures, and profile assets are served locally.
 
 ## Editing
 
@@ -14,9 +14,19 @@ Personal academic website built with Jekyll for GitHub Pages. The homepage, [pub
 | Public CV | [Shuqing_Luo_CV.pdf](assets/Shuqing_Luo_CV.pdf) |
 | Styles and browser behavior | [site.css](assets/site.css) and [site.js](assets/site.js) |
 
-Add papers in reverse chronological order. Give each paper a unique lowercase `name` for its anchor, such as `#asyncspade`. Keep arXiv identifiers in quotes. An asterisk marks equal contribution. Set `preprint: true` for public preprints. To feature a paper, add `featured: true`, a short `desc`, descriptive `alt` text and a matching SVG in `assets/figures/`.
+Add papers in reverse chronological order. Give each paper a unique lowercase `name` for its anchor, such as `#asyncspade`. Keep arXiv identifiers in quotes. An asterisk marks equal contribution. Set `preprint: true` for public preprints. To feature a paper, add `featured: true`, a short `desc` and a `figure` entry following the AsyncSpade example. Store the figure in `assets/figures/` and record its pixel dimensions, figure number, caption and alt text.
 
 The website uses a public CV. Check for private contact details and unpublished submissions before replacing it.
+
+## Featured figures
+
+Each image is a lossless WebP rendering of the indicated figure or panel from the published paper. The website supplies a short caption. Select the image to inspect the labels at a larger size.
+
+| Paper | Published source | Figure |
+| --- | --- | --- |
+| AsyncSpade | [ICML 2026, PDF page 5](https://raw.githubusercontent.com/mlresearch/v306/main/assets/luo26g/luo26g.pdf#page=5) | [6. Asynchronous decoding](assets/figures/asyncspade-fig6.webp) |
+| Mozart | [NeurIPS 2025, PDF page 6](https://proceedings.neurips.cc/paper_files/paper/2025/file/a46c84276e3a4249ab7dbf3e069baf7f-Paper-Conference.pdf#page=6) | [5. 3.5D chiplet architecture](assets/figures/mozart-fig5.webp) |
+| Occult | [ICML 2025, PDF page 3](https://raw.githubusercontent.com/mlresearch/v267/main/assets/luo25f/luo25f.pdf#page=3) | [2(c). Collaborative pruning](assets/figures/occult-fig2c.webp) |
 
 ## Local preview
 

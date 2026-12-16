@@ -19,16 +19,23 @@
                data-year="{{ paper.year }}" data-book="{{ paper.book | escape }}"
                data-volume="{{ paper.volume }}" data-pages="{{ paper.pages }}" data-doi="{{ paper.doi }}"
                {% if paper.preprint %}data-eprint="{{ paper.arxiv }}"{% endif %}>
-        {% if paper.featured %}
-          <img class="schematic" src="{{ '/assets/figures/' | append: paper.name | append: '.svg' | relative_url }}"
-               alt="{{ paper.alt | escape }}" width="240" height="164" loading="lazy">
-        {% endif %}
         <div class="paper-body">
           <p class="venue">{{ paper.venue }} {{ paper.year }}
             {% if paper.award %}<span class="award"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>{{ paper.award }}</span>{% endif %}
           </p>
           <h3><a href="{{ paper_url }}">{{ paper.title | escape }}</a></h3>
           <p class="authors">{{ paper.authors | escape | replace: 'Shuqing Luo', '<strong>Shuqing Luo</strong>' | replace: '*', '<sup>*</sup>' }}</p>
+          {% if paper.featured and paper.figure %}
+            {% assign fig = paper.figure %}
+            {% assign image_url = '/assets/figures/' | append: fig.file | relative_url %}
+            {% assign short_title = paper.title | split: ':' | first | escape %}
+            <a class="paper-figure" href="{{ image_url }}" data-paper="{{ short_title }}"
+               aria-label="Enlarge {{ short_title }} figure {{ fig.number }} — {{ fig.caption | escape }}">
+              <img src="{{ image_url }}" width="{{ fig.width }}" height="{{ fig.height }}"
+                   alt="{{ fig.alt | escape }}" loading="lazy">
+              <span class="figure-label"><span>Fig. {{ fig.number }}</span> · {{ fig.caption | escape }}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></span>
+            </a>
+          {% endif %}
           {% if paper.desc %}<p class="summary">{{ paper.desc | escape }}</p>{% endif %}
           <div class="resources">
             <a href="{{ paper_url }}"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>{% if paper.preprint %}arXiv{% else %}Paper{% endif %}</a>
@@ -42,3 +49,11 @@
   </div>
   <p class="contribution"><sup>*</sup> Equal contribution</p>
 </section>
+<dialog id="figure-viewer" aria-labelledby="figure-heading" aria-describedby="figure-description">
+  <div class="dialog-heading">
+    <h2 id="figure-heading"></h2>
+    <form method="dialog"><button class="icon-button" aria-label="Close figure" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+  </div>
+  <div class="figure-stage" tabindex="0" role="region" aria-label="Enlarged figure"></div>
+  <p id="figure-description"></p>
+</dialog>
