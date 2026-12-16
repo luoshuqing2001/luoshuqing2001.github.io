@@ -26,7 +26,7 @@ Each image is a lossless WebP rendering of the indicated figure or panel from th
 | --- | --- | --- |
 | AsyncSpade | [ICML 2026, PDF page 5](https://raw.githubusercontent.com/mlresearch/v306/main/assets/luo26g/luo26g.pdf#page=5) | [6. Asynchronous decoding](assets/figures/asyncspade-fig6.webp) |
 | Mozart | [NeurIPS 2025, PDF page 6](https://proceedings.neurips.cc/paper_files/paper/2025/file/a46c84276e3a4249ab7dbf3e069baf7f-Paper-Conference.pdf#page=6) | [5. 3.5D chiplet architecture](assets/figures/mozart-fig5.webp) |
-| Occult | [ICML 2025, PDF page 3](https://raw.githubusercontent.com/mlresearch/v267/main/assets/luo25f/luo25f.pdf#page=3) | [2(c). Collaborative pruning](assets/figures/occult-fig2c.webp) |
+| Occult | [ICML 2025, PDF page 5](https://raw.githubusercontent.com/mlresearch/v267/main/assets/luo25f/luo25f.pdf#page=5) | [4. All-to-all communication](assets/figures/occult-fig4.webp) |
 
 ## Local preview
 

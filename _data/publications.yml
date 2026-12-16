@@ -79,12 +79,12 @@
   pages: 41235--41253
   featured: true
   figure:
-    file: occult-fig2c.webp
-    number: '2(c)'
-    caption: Collaborative pruning
-    alt: Two GPUs dispatch tokens to four experts and combine their outputs after collaborative pruning. Dashed boxes mark omitted replicas.
-    width: 1364
-    height: 456
+    file: occult-fig4.webp
+    number: '4'
+    caption: All-to-all communication
+    alt: Two GPUs exchange tokens, run expert computations and send the results back to be combined. Bidirectional index maps guide both exchanges.
+    width: 1872
+    height: 468
 
 - name: dual-denoising
   title: Learning Robust 3D Representation from CLIP via Dual Denoising
