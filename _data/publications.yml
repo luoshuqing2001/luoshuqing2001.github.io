@@ -81,7 +81,7 @@
   figure:
     file: occult-fig4.webp
     number: '4'
-    caption: All-to-all communication
+    caption: efficient all2all communication
     alt: Two GPUs exchange tokens, run expert computations and send the results back to be combined. Bidirectional index maps guide both exchanges.
     width: 1872
     height: 468
