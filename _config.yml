@@ -11,7 +11,7 @@ markdown: kramdown
 owner:
   name: Shuqing Luo
   chinese_name: 罗书卿
-  avatar: /images/shuqing-luo.webp
+  avatar: /images/shuqing-luo.webp?v=0f53050e
   email: luoshuqing5@gmail.com
   cv: /assets/Shuqing_Luo_CV.pdf
   scholar: https://scholar.google.com/citations?user=TWz8X2IAAAAJ

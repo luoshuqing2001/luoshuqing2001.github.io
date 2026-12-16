@@ -98,7 +98,7 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px
 h1 { grid-area: title; font-size: clamp(3.3rem, 5.2vw, 4.4rem); line-height: 1.04; letter-spacing: -.044em; }
 h1 span { display: inline-block; vertical-align: .16em; margin-left: .4rem; white-space: nowrap; color: var(--quiet); font: 400 .41em/1.3 "Noto Name", "Songti SC", serif; letter-spacing: .08em; }
 .portrait { grid-area: photo; position: relative; isolation: isolate; margin-right: .4rem; }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; border-radius: 1rem; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 1rem; }
 .portrait::before { content: ""; position: absolute; z-index: -1; inset: -12% -16% -13% -12%; background: url("figures/routes.svg") center / 100% 100% no-repeat; opacity: .58; }
 .bio { grid-area: bio; font-size: 1.075rem; line-height: 1.7; letter-spacing: -.012em; margin-top: 1.4rem; text-wrap: pretty; }
 .bio p + p { margin-top: .8rem; }
