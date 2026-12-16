@@ -1,0 +1,44 @@
+{% assign heading = 'h2' %}
+{% if page.section == 'publications' %}{% assign heading = 'h1' %}{% endif %}
+<section id="publications" aria-labelledby="pub-title">
+  <div class="section-bar">
+    <{{ heading }} id="pub-title">Publications</{{ heading }}>
+    <div class="filters" aria-label="Filter publications" role="group" hidden>
+      <button type="button" data-filter="selected">Selected</button>
+      <button type="button" data-filter="published">All publications</button>
+      <button type="button" data-filter="preprint">Preprints</button>
+    </div>
+  </div>
+  <p class="sr-only" id="result-count" aria-live="polite"></p>
+  <div class="papers">
+    {% for paper in site.data.publications %}
+      {% assign arxiv_url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
+      {% assign paper_url = paper.url | default: arxiv_url %}
+      <article id="{{ paper.name }}" class="paper{% if paper.featured %} featured{% endif %}"
+               data-kind="{% if paper.preprint %}preprint{% else %}published{% endif %}"
+               data-year="{{ paper.year }}" data-book="{{ paper.book | escape }}"
+               data-volume="{{ paper.volume }}" data-pages="{{ paper.pages }}" data-doi="{{ paper.doi }}"
+               {% if paper.preprint %}data-eprint="{{ paper.arxiv }}"{% endif %}>
+        {% if paper.featured %}
+          <img class="schematic" src="{{ '/assets/figures/' | append: paper.name | append: '.svg' | relative_url }}"
+               alt="{{ paper.alt | escape }}" width="240" height="164" loading="lazy">
+        {% endif %}
+        <div class="paper-body">
+          <p class="venue">{{ paper.venue }} {{ paper.year }}
+            {% if paper.award %}<span class="award"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>{{ paper.award }}</span>{% endif %}
+          </p>
+          <h3><a href="{{ paper_url }}">{{ paper.title | escape }}</a></h3>
+          <p class="authors">{{ paper.authors | escape | replace: 'Shuqing Luo', '<strong>Shuqing Luo</strong>' | replace: '*', '<sup>*</sup>' }}</p>
+          {% if paper.desc %}<p class="summary">{{ paper.desc | escape }}</p>{% endif %}
+          <div class="resources">
+            <a href="{{ paper_url }}"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>{% if paper.preprint %}arXiv{% else %}Paper{% endif %}</a>
+            {% if paper.repo %}<a href="https://github.com/{{ paper.repo }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>{{ paper.repo_label | default: 'Code' }}</a>{% endif %}
+            {% if paper.url %}<a href="{{ arxiv_url }}">arXiv</a>{% endif %}
+            <button class="cite" type="button" aria-haspopup="dialog" aria-label="BibTeX for {{ paper.title | split: ':' | first | escape }}" hidden><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <p class="contribution"><sup>*</sup> Equal contribution</p>
+</section>

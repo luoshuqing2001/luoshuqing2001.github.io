@@ -1,0 +1,93 @@
+# Newest first. Mark equal contribution with * and include a summary and illustration for featured papers.
+
+- name: asyncspade
+  title: 'AsyncSpade: Efficient Test-Time Scaling with Asynchronous Sparse Decoding'
+  authors: Shuqing Luo*, Yilin Guan*, Pingzhi Li, Hanrui Wang, Tianlong Chen
+  venue: ICML
+  year: 2026
+  desc: AsyncSpade selects KV cache entries one token ahead. On Qwen3-8B and Qwen3-32B, it cut time per output token by
+    over 20% compared with Quest.
+  arxiv: '2510.07486'
+  url: https://proceedings.mlr.press/v306/luo26g.html
+  book: Proceedings of the 43rd International Conference on Machine Learning
+  volume: '306'
+  pages: 82315--82329
+  featured: true
+  alt: Selected entries lifted out of a sparse key–value cache.
+
+- name: b3-pwl
+  title: 'B³-PWL: GPU-Batched Branch-and-Bound for Piecewise-Linear Optimization with SOS2 Constraints'
+  authors: Yilin Guan, Shuqing Luo, Pingzhi Li, Tianlong Chen, Kaidi Xu
+  venue: NeurIPS
+  year: 2026
+  arxiv: '2608.28988'
+  url: https://neurips.cc/virtual/2026/loc/atlanta/poster/150051
+  book: Advances in Neural Information Processing Systems
+
+- name: unlearning
+  title: Quantization-Robust Unlearning through the Lens of Retain-Forget Loss Landscapes Interaction
+  authors: Jialu Wang, Jianing Deng, Shuqing Luo, Yuanzhe Li, Dongwei Wang, Jingtong Hu, Huanrui Yang, Song Wang, Tianlong
+    Chen
+  venue: COLM
+  year: 2026
+  arxiv: '2609.27355'
+  repo: jialuw0830/QRUnlearn
+  book: Conference on Language Modeling
+
+- name: mozart
+  title: 'Mozart: Modularized and Efficient MoE Training on 3.5D Wafer-Scale Chiplet Architectures'
+  authors: Shuqing Luo*, Ye Han*, Pingzhi Li*, Jiayin Qin*, Jie Peng, Yang Zhao, Yu Cao, Tianlong Chen
+  venue: NeurIPS
+  award: Spotlight
+  year: 2025
+  arxiv: '2603.07006'
+  desc: Mozart loads expert weights while other experts run. In cycle-accurate simulations of three MoE models, it achieved a
+    1.92–2.37× speedup over the unoptimized baseline.
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/a46c84276e3a4249ab7dbf3e069baf7f-Abstract-Conference.html
+  repo: UNITES-Lab/Mozart
+  repo_label: Traces
+  book: Advances in Neural Information Processing Systems
+  volume: '38'
+  doi: 10.52202/085713-3780
+  featured: true
+  alt: An isometric view of interconnected stacks of chiplets on a common wafer.
+
+- name: occult
+  title: 'Occult: Optimizing Collaborative Communications across Experts for Accelerated Parallel MoE Training and Inference'
+  authors: Shuqing Luo, Pingzhi Li, Jie Peng, Yang Zhao, Yu Cao, Yu Cheng, Tianlong Chen
+  venue: ICML
+  year: 2025
+  desc: Occult places frequently co-activated experts on the same GPU. With two GPUs per token, it sped up four-GPU fine-tuning
+    by 1.54× over MegaBlocks at batch size 8.
+  arxiv: '2505.13345'
+  url: https://proceedings.mlr.press/v267/luo25f.html
+  repo: UNITES-Lab/Occult
+  book: Proceedings of the 42nd International Conference on Machine Learning
+  volume: '267'
+  pages: 41235--41253
+  featured: true
+  alt: Token routes converge on groups of experts placed on the same GPU.
+
+- name: dual-denoising
+  title: Learning Robust 3D Representation from CLIP via Dual Denoising
+  authors: Shuqing Luo, Bowen Qu, Wei Gao
+  venue: ICML Workshop
+  year: 2025
+  arxiv: '2407.00905'
+  book: ICML Workshop on Reliable and Responsible Foundation Models
+
+- name: rotation
+  title: A General Framework for Rotation Invariant Point Cloud Analysis
+  authors: Shuqing Luo, Wei Gao
+  venue: ICASSP
+  year: 2024
+  arxiv: '2402.01331'
+  book: IEEE International Conference on Acoustics, Speech and Signal Processing
+
+- name: aether
+  title: Training and Scaling Compute-Optimal Physiological Waveform Foundation Models
+  authors: Pingzhi Li, Jie Peng, Shuqing Luo, Zachary Plotkin, Tianlong Chen
+  venue: Preprint
+  year: 2026
+  arxiv: '2610.05649'
+  preprint: true
