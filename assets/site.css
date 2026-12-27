@@ -148,7 +148,7 @@ h1 span { display: inline-block; vertical-align: .16em; margin-left: .4rem; whit
 .summary { font-size: 1rem; line-height: 1.55; margin-top: .52rem; color: var(--text); letter-spacing: -.01em; text-wrap: pretty; }
 .resources { flex-wrap: wrap; font-size: .91rem; font-weight: 570; gap: .05rem 1.36rem; margin-top: .44rem; margin-bottom: -.2rem; color: var(--accent); }
 .resources .icon { width: 1.08em; height: 1.08em; }
-.papers:not(.selected) .summary { display: none; }
+.papers:not(.selected) [data-kind="published"] .summary { display: none; }
 .contribution { margin-top: 1rem; font-size: .88rem; color: var(--quiet); }
 @media (min-width: 51rem) {
   .papers:not(.selected) .paper-body { display: grid; grid-template-columns: 21% 1fr; column-gap: 1rem; }
