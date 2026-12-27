@@ -12,7 +12,8 @@
 - name: hexa-moe
   title: Efficient MoE Expert Parallelism with Heterogeneity-Aware Communication
   authors: Shuqing Luo, Jie Peng, Pingzhi Li, Vikas Chandra, Raghuraman Krishnamoorthi, Zechun Liu, Tianlong Chen
-  status: Under review
+  status: Under review at IEEE TPAMI
+  featured: true
   desc: Hexa-MoE uses routing statistics to place frequently co-activated experts on the same GPU while
     balancing the work across GPUs. It groups token transfers to reduce redundant traffic over slower links.
 
