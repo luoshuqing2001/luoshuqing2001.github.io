@@ -6,24 +6,25 @@
     <div class="filters" aria-label="Filter publications" role="group" hidden>
       <button type="button" data-filter="selected">Selected</button>
       <button type="button" data-filter="published">All publications</button>
-      <button type="button" data-filter="preprint">Preprints</button>
+      <button type="button" data-filter="preprint">Preprints &amp; Under Review</button>
     </div>
   </div>
   <p class="sr-only" id="result-count" aria-live="polite"></p>
   <div class="papers">
     {% for paper in site.data.publications %}
-      {% assign arxiv_url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
+      {% assign arxiv_url = nil %}
+      {% if paper.arxiv %}{% assign arxiv_url = 'https://arxiv.org/abs/' | append: paper.arxiv %}{% endif %}
       {% assign paper_url = paper.url | default: arxiv_url %}
       <article id="{{ paper.name }}" class="paper{% if paper.featured %} featured{% endif %}"
-               data-kind="{% if paper.preprint %}preprint{% else %}published{% endif %}"
+               data-kind="{% if paper.preprint or paper.status %}preprint{% else %}published{% endif %}"
                data-year="{{ paper.year }}" data-book="{{ paper.book | escape }}"
                data-volume="{{ paper.volume }}" data-pages="{{ paper.pages }}" data-doi="{{ paper.doi }}"
-               {% if paper.preprint %}data-eprint="{{ paper.arxiv }}"{% endif %}>
+               {% if paper.preprint and paper.arxiv %}data-eprint="{{ paper.arxiv }}"{% endif %}>
         <div class="paper-body">
-          <p class="venue">{{ paper.venue }} {{ paper.year }}
+          <p class="venue">{% if paper.status %}{{ paper.status | escape }}{% else %}{{ paper.venue }} {{ paper.year }}{% endif %}
             {% if paper.award %}<span class="award"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>{{ paper.award }}</span>{% endif %}
           </p>
-          <h3><a href="{{ paper_url }}">{{ paper.title | escape }}</a></h3>
+          <h3>{% if paper_url %}<a href="{{ paper_url }}">{% endif %}{{ paper.title | escape }}{% if paper_url %}</a>{% endif %}</h3>
           <p class="authors">{{ paper.authors | escape | replace: 'Shuqing Luo', '<strong>Shuqing Luo</strong>' | replace: '*', '<sup>*</sup>' }}</p>
           {% if paper.featured and paper.figure %}
             {% assign fig = paper.figure %}
@@ -37,12 +38,14 @@
             </a>
           {% endif %}
           {% if paper.desc %}<p class="summary">{{ paper.desc | escape }}</p>{% endif %}
-          <div class="resources">
-            <a href="{{ paper_url }}"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>{% if paper.preprint %}arXiv{% else %}Paper{% endif %}</a>
-            {% if paper.repo %}<a href="https://github.com/{{ paper.repo }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>{{ paper.repo_label | default: 'Code' }}</a>{% endif %}
-            {% if paper.url %}<a href="{{ arxiv_url }}">arXiv</a>{% endif %}
-            <button class="cite" type="button" aria-haspopup="dialog" aria-label="BibTeX for {{ paper.title | split: ':' | first | escape }}" hidden><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
-          </div>
+          {% if paper_url %}
+            <div class="resources">
+              <a href="{{ paper_url }}"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>{% if paper.preprint %}arXiv{% else %}Paper{% endif %}</a>
+              {% if paper.repo %}<a href="https://github.com/{{ paper.repo }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>{{ paper.repo_label | default: 'Code' }}</a>{% endif %}
+              {% if paper.url and paper.arxiv %}<a href="{{ arxiv_url }}">arXiv</a>{% endif %}
+              <button class="cite" type="button" aria-haspopup="dialog" aria-label="BibTeX for {{ paper.title | split: ':' | first | escape }}" hidden><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+          {% endif %}
         </div>
       </article>
     {% endfor %}
